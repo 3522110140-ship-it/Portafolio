@@ -5,7 +5,7 @@ WORKDIR /src
 COPY . .
 
 RUN dotnet restore "Portafolio de evidencias.csproj"
-RUN dotnet publish "Portafolio de evidencias.csproj" -c Release -o /app/publish
+RUN dotnet publish "Portafolio de evidencias.csproj" -c Release -o /app/publish --no-restore
 
 # Etapa de ejecución
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
